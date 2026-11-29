@@ -6,7 +6,7 @@ import Mathlib
 /-!
 # Group Structure via Cyclic Subgroup Counts (Das–Dey–Sharma 2026)
 
-This file proves two structural theorems from `FormalConjectures.Arxiv.«2604.08040».Conjecture5_5`:
+This file proves two structural theorems from `FormalConjectures.CyclicSubgroups.Conjecture5_5`:
 - `nilpotent_of_cyc_lt` (Theorem 3.1): `cyc G < 5 * 2 ^ (numPrimeFactors G - 2) → Group.IsNilpotent G`
 - `solvable_of_cyc_lt_two_pow_succ` (Theorem 4.2): `cyc G < 2 ^ (numPrimeFactors G + 1) → Group.IsSolvable G`
 -/
@@ -137,8 +137,8 @@ noncomputable def cycPi (G : Type*) [Group G] (PSet : Set ℕ) : ℕ :=
   Nat.card {H : Subgroup G // IsCyclic H ∧ IsPiSubgroup PSet H}
 
 lemma cyc_eq_cycPi_univ (G : Type*) [Group G] [Fintype G] :
-    Arxiv.«2604.08040».cyc G = cycPi G Set.univ := by
-  unfold Arxiv.«2604.08040».cyc cycPi
+    CyclicSubgroups.cyc G = cycPi G Set.univ := by
+  unfold CyclicSubgroups.cyc cycPi
   apply Nat.card_congr
   exact
     { toFun := fun ⟨H, hH⟩ => ⟨H, hH, fun _ _ _ => trivial⟩
@@ -171,13 +171,13 @@ lemma cycPi_subgroup_le {G : Type*} [Group G] [Finite G] (H : Subgroup G) (PSet 
     exact Subtype.ext (Subgroup.map_injective Subtype.val_injective heq)
 
 lemma cyc_subgroup_le {G : Type*} [Group G] [Fintype G] (H : Subgroup G) [Fintype H] :
-    Arxiv.«2604.08040».cyc H ≤ Arxiv.«2604.08040».cyc G := by
+    CyclicSubgroups.cyc H ≤ CyclicSubgroups.cyc G := by
   rw [cyc_eq_cycPi_univ, cyc_eq_cycPi_univ]
   exact cycPi_subgroup_le H Set.univ
 
 lemma numPrimeFactors_eq_natCard (G : Type*) [Group G] [Fintype G] :
-    Arxiv.«2604.08040».numPrimeFactors G = (Nat.card G).primeFactors.card := by
-  simp [Arxiv.«2604.08040».numPrimeFactors, Nat.card_eq_fintype_card]
+    CyclicSubgroups.numPrimeFactors G = (Nat.card G).primeFactors.card := by
+  simp [CyclicSubgroups.numPrimeFactors, Nat.card_eq_fintype_card]
 
 lemma cycPi_congr {G₁ G₂ : Type*} [Group G₁] [Group G₂] (e : G₁ ≃* G₂) (PSet : Set ℕ) :
     cycPi G₁ PSet = cycPi G₂ PSet := by
@@ -1111,7 +1111,7 @@ lemma isNilpotent_of_primeFactors_card_le_one {G : Type*} [Group G] [Finite G]
 theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
     ∀ (n : ℕ) (G : Type u) [Group G] [Fintype G], Nat.card G = n →
       ¬ Group.IsNilpotent G →
-        5 * 2 ^ (Arxiv.«2604.08040».numPrimeFactors G - 2) ≤ Arxiv.«2604.08040».cyc G := by
+        5 * 2 ^ (CyclicSubgroups.numPrimeFactors G - 2) ≤ CyclicSubgroups.cyc G := by
   intro n
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -1281,8 +1281,8 @@ theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
       by_cases hT0 : T.card = 0
       · have hS1_eq : S1.card = S.card := by omega
         have hsub : Nat.card {C : Subgroup G // IsCyclic C ∧ IsPiSubgroup (insert p PSet') C ∧
-            ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ Arxiv.«2604.08040».cyc G := by
-          unfold Arxiv.«2604.08040».cyc
+            ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ CyclicSubgroups.cyc G := by
+          unfold CyclicSubgroups.cyc
           exact Nat.card_le_card_of_injective (fun ⟨C, h1, _, _⟩ => ⟨C, h1⟩)
             (fun ⟨_, _, _, _⟩ ⟨_, _, _, _⟩ heq => by simpa using heq)
         calc 5 * 2 ^ (S.card - 2)
@@ -1292,20 +1292,20 @@ theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
               rw [hexp, pow_succ']; ring
           _ ≤ (k + 1) * 2 ^ (S1.card - 1) := Nat.mul_le_mul_right _ (by omega)
           _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ hIH_H
-          _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub
+          _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub
       · by_cases hT1 : T.card = 1
         · have hS1_eq : S1.card - 1 = S.card - 2 := by omega
           by_cases hk4 : 4 ≤ k
           · have hsub : Nat.card {C : Subgroup G // IsCyclic C ∧ IsPiSubgroup (insert p PSet') C ∧
-                ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ Arxiv.«2604.08040».cyc G := by
-              unfold Arxiv.«2604.08040».cyc
+                ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ CyclicSubgroups.cyc G := by
+              unfold CyclicSubgroups.cyc
               exact Nat.card_le_card_of_injective (fun ⟨C, h1, _, _⟩ => ⟨C, h1⟩)
                 (fun ⟨_, _, _, _⟩ ⟨_, _, _, _⟩ heq => by simpa using heq)
             calc 5 * 2 ^ (S.card - 2)
                 = 5 * 2 ^ (S1.card - 1) := by rw [hS1_eq]
               _ ≤ (k + 1) * 2 ^ (S1.card - 1) := Nat.mul_le_mul_right _ (by omega)
               _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ hIH_H
-              _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub
+              _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub
           · have hk3 : k = 3 := by omega
             obtain ⟨r, hr_eq⟩ := Finset.card_eq_one.mp hT1
             have hr_mem : r ∈ T := by rw [hr_eq]; exact Finset.mem_singleton_self r
@@ -1347,8 +1347,8 @@ theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
             let A := {C : Subgroup G // IsCyclic C ∧ IsPiSubgroup (insert p PSet') C ∧
               ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H}
             let B := {C : Subgroup G // IsCyclic C ∧ 3 ∣ Nat.card C}
-            have hdisj : Nat.card A + Nat.card B ≤ Arxiv.«2604.08040».cyc G := by
-              unfold Arxiv.«2604.08040».cyc
+            have hdisj : Nat.card A + Nat.card B ≤ CyclicSubgroups.cyc G := by
+              unfold CyclicSubgroups.cyc
               let incl : A ⊕ B → {C : Subgroup G // IsCyclic C} := fun z =>
                 match z with
                 | Sum.inl ⟨C, h1, _, _⟩ => ⟨C, h1⟩
@@ -1371,7 +1371,7 @@ theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
             calc 5 * 2 ^ (S.card - 2)
                 = 4 * 2 ^ (S.card - 2) + 2 ^ (S.card - 2) := by ring
               _ ≤ Nat.card A + Nat.card B := Nat.add_le_add hA_ge hM
-              _ ≤ Arxiv.«2604.08040».cyc G := hdisj
+              _ ≤ CyclicSubgroups.cyc G := hdisj
         · have hT_ge2 : 2 ≤ T.card := by omega
           have hprod_dvd : (∏ q ∈ T, q) ∣ k :=
             prod_primes_dvd_of_forall_dvd fun q hq => ⟨(hT_dvd_k q hq).1, (hT_dvd_k q hq).2.2⟩
@@ -1381,8 +1381,8 @@ theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
           have h5pow : 5 * 2 ^ (T.card - 1) ≤ k + 1 :=
             le_trans (five_mul_two_pow_le_three_pow_add_one hT_ge2) (by omega)
           have hsub : Nat.card {C : Subgroup G // IsCyclic C ∧ IsPiSubgroup (insert p PSet') C ∧
-              ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ Arxiv.«2604.08040».cyc G := by
-            unfold Arxiv.«2604.08040».cyc
+              ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ CyclicSubgroups.cyc G := by
+            unfold CyclicSubgroups.cyc
             exact Nat.card_le_card_of_injective (fun ⟨C, h1, _, _⟩ => ⟨C, h1⟩)
               (fun ⟨_, _, _, _⟩ ⟨_, _, _, _⟩ heq => by simpa using heq)
           calc 5 * 2 ^ (S.card - 2)
@@ -1390,7 +1390,7 @@ theorem five_mul_two_pow_le_cyc_of_not_isNilpotent.{u} :
                 rw [mul_assoc, ← pow_add]; congr 2; omega
             _ ≤ (k + 1) * 2 ^ (S1.card - 1) := Nat.mul_le_mul_right _ h5pow
             _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ hIH_H
-            _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub
+            _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub
 
 /- ### Part 7: Helpers for Theorem 4.2 (`solvable_of_cyc_lt_two_pow_succ`) -/
 
@@ -1643,8 +1643,8 @@ lemma cyc_ge_of_two_central_prime_subgroups {K : Type*} [Group K] [Fintype K]
     [(Subgroup.zpowers x₁ ⊔ Subgroup.zpowers x₂).Normal] :
     let V := Subgroup.zpowers x₁ ⊔ Subgroup.zpowers x₂
     Nat.card V = p ^ 2 ∧ Group.IsSolvable V ∧
-    2 * Arxiv.«2604.08040».cyc (K ⧸ V) ≤ Arxiv.«2604.08040».cyc K ∧
-    (¬ p ∣ Nat.card (K ⧸ V) → 4 * Arxiv.«2604.08040».cyc (K ⧸ V) ≤ Arxiv.«2604.08040».cyc K) := by
+    2 * CyclicSubgroups.cyc (K ⧸ V) ≤ CyclicSubgroups.cyc K ∧
+    (¬ p ∣ Nat.card (K ⧸ V) → 4 * CyclicSubgroups.cyc (K ⧸ V) ≤ CyclicSubgroups.cyc K) := by
   classical
   set X₁ := Subgroup.zpowers x₁
   set X₂ := Subgroup.zpowers x₂
@@ -1720,7 +1720,7 @@ lemma cyc_ge_of_two_central_prime_subgroups {K : Type*} [Group K] [Fintype K]
   have hV_solv : Group.IsSolvable V :=
     isSolvable_of_card_dvd_prime_pow (p := p) (k := 2) hp (by rw [hV_card])
   let π := QuotientGroup.mk' V
-  have h2mul : 2 * Arxiv.«2604.08040».cyc (K ⧸ V) ≤ Arxiv.«2604.08040».cyc K := by
+  have h2mul : 2 * CyclicSubgroups.cyc (K ⧸ V) ≤ CyclicSubgroups.cyc K := by
     have hlift2 : ∀ Cbar : {H : Subgroup (K ⧸ V) // IsCyclic H},
         ∃ C₁ C₂ : {H : Subgroup K // IsCyclic H},
           C₁.1.map π = Cbar.1 ∧ C₂.1.map π = Cbar.1 ∧ C₁ ≠ C₂ := by
@@ -1784,12 +1784,12 @@ lemma cyc_ge_of_two_central_prime_subgroups {K : Type*} [Group K] [Fintype K]
       · exact absurd heq.symm (hlift2 C₁).choose_spec.choose_spec.2.2
       · exact absurd heq (hlift2 C₁).choose_spec.choose_spec.2.2
       · rfl
-    unfold Arxiv.«2604.08040».cyc
+    unfold CyclicSubgroups.cyc
     have hle := Nat.card_le_card_of_injective f hf_inj
     rw [Nat.card_prod, Nat.card_eq_fintype_card (α := Bool), Fintype.card_bool] at hle
     exact hle
   have h4mul : ¬ p ∣ Nat.card (K ⧸ V) →
-      4 * Arxiv.«2604.08040».cyc (K ⧸ V) ≤ Arxiv.«2604.08040».cyc K := by
+      4 * CyclicSubgroups.cyc (K ⧸ V) ≤ CyclicSubgroups.cyc K := by
     intro hndvd
     set X₃ := Subgroup.zpowers (x₁ * x₂)
     have hx₃_ne1 : x₁ * x₂ ≠ 1 := fun h => by
@@ -1957,7 +1957,7 @@ lemma cyc_ge_of_two_central_prime_subgroups {K : Type*} [Group K] [Fintype K]
               exact absurd hX_eq hne13 | exact absurd hX_eq.symm hne13 |
               exact absurd hX_eq hne23 | exact absurd hX_eq.symm hne23
           rw [this]
-    unfold Arxiv.«2604.08040».cyc
+    unfold CyclicSubgroups.cyc
     have hle := Nat.card_le_card_of_injective f hf_inj
     rw [Nat.card_prod, Nat.card_eq_fintype_card (α := Fin 4), Fintype.card_fin] at hle
     exact hle
@@ -1966,7 +1966,7 @@ lemma cyc_ge_of_two_central_prime_subgroups {K : Type*} [Group K] [Fintype K]
 lemma two_mul_cyc_le_of_normal_central_disjoint {H : Type*} [Group H] [Fintype H]
     (K : Subgroup H) [K.Normal] {x : H} {p : ℕ} (hp : p.Prime)
     (hx : orderOf x = p) (hxz : x ∈ Subgroup.center H) (hx_not : x ∉ K) :
-    2 * Arxiv.«2604.08040».cyc K ≤ Arxiv.«2604.08040».cyc H := by
+    2 * CyclicSubgroups.cyc K ≤ CyclicSubgroups.cyc H := by
   classical
   set X := Subgroup.zpowers x
   have hX_card : Nat.card X = p := by rw [Nat.card_zpowers, hx]
@@ -2065,8 +2065,8 @@ lemma two_mul_cyc_le_of_normal_central_disjoint {H : Type*} [Group H] [Fintype H
     · exact absurd (congrArg Subtype.val heq).symm (hnot_eq C₁)
     · exact absurd (congrArg Subtype.val heq) (hnot_eq C₁)
     · rfl
-  have h1 : 2 * Arxiv.«2604.08040».cyc K ≤ Arxiv.«2604.08040».cyc (K ⊔ X : Subgroup H) := by
-    unfold Arxiv.«2604.08040».cyc
+  have h1 : 2 * CyclicSubgroups.cyc K ≤ CyclicSubgroups.cyc (K ⊔ X : Subgroup H) := by
+    unfold CyclicSubgroups.cyc
     have hle := Nat.card_le_card_of_injective f hf_inj
     rw [Nat.card_prod, Nat.card_eq_fintype_card (α := Bool), Fintype.card_bool] at hle
     exact hle
@@ -2077,7 +2077,7 @@ lemma two_mul_cyc_le_of_normal_central_disjoint {H : Type*} [Group H] [Fintype H
 theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
     ∀ (n : ℕ) (G : Type u) [Group G] [Fintype G], Nat.card G = n →
       ¬ Group.IsSolvable G →
-        2 ^ (Arxiv.«2604.08040».numPrimeFactors G + 1) ≤ Arxiv.«2604.08040».cyc G := by
+        2 ^ (CyclicSubgroups.numPrimeFactors G + 1) ≤ CyclicSubgroups.cyc G := by
   intro n
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -2231,8 +2231,8 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
       rw [hH_pf, Finset.card_erase_of_mem hp_S1] at hIH_H
       have hcount := (card_conj_zpowers_mul_cycPi hp hx PSet' hp_not).2
       have hsub_all : Nat.card {C : Subgroup G // IsCyclic C ∧ IsPiSubgroup (insert p PSet') C ∧
-          ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ Arxiv.«2604.08040».cyc G := by
-        unfold Arxiv.«2604.08040».cyc
+          ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H} ≤ CyclicSubgroups.cyc G := by
+        unfold CyclicSubgroups.cyc
         exact Nat.card_le_card_of_injective (fun ⟨C, h1, _, _⟩ => ⟨C, h1⟩)
           (fun ⟨_, _, _, _⟩ ⟨_, _, _, _⟩ heq => by simpa using heq)
       have hT_dvd_k : ∀ q ∈ T, q.Prime ∧ 3 ≤ q ∧ q ∣ k := by
@@ -2252,7 +2252,7 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
               rw [this, pow_add]; ring
           _ ≤ (k + 1) * 2 ^ (S1.card - 1) := Nat.mul_le_mul_right _ (by omega)
           _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ hIH_H
-          _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub_all
+          _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub_all
       · by_cases hT2 : 2 ≤ T.card
         · have hT_ne : T.Nonempty := Finset.card_pos.mp (by omega)
           have hprod_dvd : (∏ q ∈ T, q) ∣ k :=
@@ -2266,7 +2266,7 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                 rw [← pow_add]; congr 1; omega
             _ ≤ (k + 1) * 2 ^ (S1.card - 1) := Nat.mul_le_mul_right _ h2pow
             _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ hIH_H
-            _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub_all
+            _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub_all
         · have hT1 : T.card = 1 := by omega
           have hS1_eq : S1.card = S.card - 1 := by omega
           by_cases hk7 : 7 ≤ k
@@ -2275,7 +2275,7 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                   rw [this, pow_add]; ring
               _ ≤ (k + 1) * 2 ^ (S1.card - 1) := Nat.mul_le_mul_right _ (by omega)
               _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ hIH_H
-              _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub_all
+              _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub_all
           · have hk_odd : ¬ 2 ∣ k := fun h2 => by
               have := hk_prime_ge3 2 (by decide) h2; omega
             have hk35 : k = 3 ∨ k = 5 := by omega
@@ -2308,7 +2308,7 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
             have hK_lt_n : Nat.card K < n := lt_of_le_of_lt (Subgroup.card_le_of_le hK_le_H) hH_lt_n
             have hfinish_solv_quot : Group.IsSolvable (G ⧸ K) →
                 (∀ q, q.Prime → q ∣ (K.subgroupOf H).index → q = p) →
-                2 ^ (S.card + 1) ≤ Arxiv.«2604.08040».cyc G := by
+                2 ^ (S.card + 1) ≤ CyclicSubgroups.cyc G := by
               intro hQ_solv hHK_ppow
               have hK_notsolv : ¬ Group.IsSolvable K := fun _ =>
                 hnotsolv (Group.isSolvable_of_ker_le_range K.subtype (QuotientGroup.mk' K)
@@ -2426,9 +2426,9 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                   calc 2 ^ (S.card + 1) = 2 * 2 ^ (S1.card + 1) := by
                         have : S.card + 1 = (S1.card + 1) + 1 := by omega
                         rw [this, pow_succ']
-                    _ ≤ 2 * Arxiv.«2604.08040».cyc (K ⧸ V) := Nat.mul_le_mul_left 2 hIH_KV
-                    _ ≤ Arxiv.«2604.08040».cyc K := hV.2.2.1
-                    _ ≤ Arxiv.«2604.08040».cyc G := cyc_subgroup_le K
+                    _ ≤ 2 * CyclicSubgroups.cyc (K ⧸ V) := Nat.mul_le_mul_left 2 hIH_KV
+                    _ ≤ CyclicSubgroups.cyc K := hV.2.2.1
+                    _ ≤ CyclicSubgroups.cyc G := cyc_subgroup_le K
                 · have hpf_KV : (Nat.card (K ⧸ V)).primeFactors = S1.erase p := by
                     have hmul : p ^ 2 * Nat.card (K ⧸ V) = Nat.card K := by
                       rw [← hV_card, ← Subgroup.index_eq_card, Subgroup.card_mul_index]
@@ -2448,9 +2448,9 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                   calc 2 ^ (S.card + 1) = 4 * 2 ^ (S1.card - 1 + 1) := by
                         have : S.card + 1 = (S1.card - 1 + 1) + 2 := by omega
                         rw [this, pow_add]; ring
-                    _ ≤ 4 * Arxiv.«2604.08040».cyc (K ⧸ V) := Nat.mul_le_mul_left 4 hIH_KV
-                    _ ≤ Arxiv.«2604.08040».cyc K := hV.2.2.2 hp_KV
-                    _ ≤ Arxiv.«2604.08040».cyc G := cyc_subgroup_le K
+                    _ ≤ 4 * CyclicSubgroups.cyc (K ⧸ V) := Nat.mul_le_mul_left 4 hIH_KV
+                    _ ≤ CyclicSubgroups.cyc K := hV.2.2.2 hp_KV
+                    _ ≤ CyclicSubgroups.cyc G := cyc_subgroup_le K
               · by_cases hp_K : p ∣ Nat.card K
                 · have hK_pf_eq : (Nat.card K).primeFactors = S1 := by
                     apply Finset.Subset.antisymm hK_pf_le
@@ -2474,7 +2474,7 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                     exact (h.2 x (Subgroup.mem_zpowers x)).symm
                   have hxH_not : xH ∉ K_H := hxK
                   have h2K := two_mul_cyc_le_of_normal_central_disjoint K_H hp hxH_ord hxH_Z hxH_not
-                  have heq_KH : Arxiv.«2604.08040».cyc K_H = Arxiv.«2604.08040».cyc K := by
+                  have heq_KH : CyclicSubgroups.cyc K_H = CyclicSubgroups.cyc K := by
                     rw [cyc_eq_cycPi_univ, cyc_eq_cycPi_univ]
                     exact cycPi_congr
                       { toFun := fun ⟨⟨z, _⟩, hz⟩ => ⟨z, hz⟩
@@ -2486,16 +2486,16 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                   calc 2 ^ (S.card + 1) = 2 * 2 ^ (S1.card + 1) := by
                         have : S.card + 1 = (S1.card + 1) + 1 := by omega
                         rw [this, pow_succ']
-                    _ ≤ 2 * Arxiv.«2604.08040».cyc K := Nat.mul_le_mul_left 2 hIH_K
-                    _ ≤ Arxiv.«2604.08040».cyc H := h2K
-                    _ ≤ Arxiv.«2604.08040».cyc G := cyc_subgroup_le H
+                    _ ≤ 2 * CyclicSubgroups.cyc K := Nat.mul_le_mul_left 2 hIH_K
+                    _ ≤ CyclicSubgroups.cyc H := h2K
+                    _ ≤ CyclicSubgroups.cyc G := cyc_subgroup_le H
                 · have hK_pf_eq : (Nat.card K).primeFactors = S1.erase p := by
                     apply Finset.Subset.antisymm _ hK_pf_sub
                     intro q hq
                     exact Finset.mem_erase.mpr ⟨fun hqp => hp_K (hqp ▸ Nat.dvd_of_mem_primeFactors hq), hK_pf_le hq⟩
                   have hIH_K := ih (Nat.card K) hK_lt_n K rfl hK_notsolv
                   rw [numPrimeFactors_eq_natCard, hK_pf_eq, Finset.card_erase_of_mem hp_S1] at hIH_K
-                  have hcyc_K_le_H : Arxiv.«2604.08040».cyc K ≤ cycPi H PSet' := by
+                  have hcyc_K_le_H : CyclicSubgroups.cyc K ≤ cycPi H PSet' := by
                     rw [cyc_eq_cycPi_univ]
                     have h1 : cycPi K Set.univ ≤ cycPi K PSet' := by
                       unfold cycPi
@@ -2516,7 +2516,7 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                         rw [this, pow_add]; ring
                     _ ≤ (k + 1) * 2 ^ (S1.card - 1 + 1) := Nat.mul_le_mul_right _ (by omega)
                     _ ≤ (k + 1) * cycPi H PSet' := Nat.mul_le_mul_left _ (le_trans hIH_K hcyc_K_le_H)
-                    _ ≤ Arxiv.«2604.08040».cyc G := le_trans hcount hsub_all
+                    _ ≤ CyclicSubgroups.cyc G := le_trans hcount hsub_all
             rcases hk35 with hk3 | hk5
             · have hcard_GH : Fintype.card (G ⧸ H) = 3 := by
                 rw [← Nat.card_eq_fintype_card, ← Subgroup.index_eq_card, hHN]
@@ -2709,8 +2709,8 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                 let A := {C : Subgroup G // IsCyclic C ∧ IsPiSubgroup (insert p PSet') C ∧
                   ∀ q, q.Prime → q ∣ Nat.card C → q ∣ Nat.card H}
                 let B := {C : Subgroup G // IsCyclic C ∧ 5 ∣ Nat.card C}
-                have hdisj : Nat.card A + Nat.card B ≤ Arxiv.«2604.08040».cyc G := by
-                  unfold Arxiv.«2604.08040».cyc
+                have hdisj : Nat.card A + Nat.card B ≤ CyclicSubgroups.cyc G := by
+                  unfold CyclicSubgroups.cyc
                   let incl : A ⊕ B → {C : Subgroup G // IsCyclic C} := fun z =>
                     match z with
                     | Sum.inl ⟨C, h1, _, _⟩ => ⟨C, h1⟩
@@ -2742,17 +2742,17 @@ theorem two_pow_succ_le_cyc_of_not_isSolvable.{u} :
                       have : 0 ≤ 2 ^ (S.card - 2) := Nat.zero_le _
                       omega
                   _ ≤ Nat.card A + Nat.card B := Nat.add_le_add hA_ge hB_ge
-                  _ ≤ Arxiv.«2604.08040».cyc G := hdisj
+                  _ ≤ CyclicSubgroups.cyc G := hdisj
 
 theorem nilpotent_of_cyc_lt_proof (G : Type*) [Group G] [Fintype G]
-    (h : Arxiv.«2604.08040».cyc G < 5 * 2 ^ (Arxiv.«2604.08040».numPrimeFactors G - 2)) :
+    (h : CyclicSubgroups.cyc G < 5 * 2 ^ (CyclicSubgroups.numPrimeFactors G - 2)) :
     Group.IsNilpotent G := by
   by_contra hnot
   have hge := five_mul_two_pow_le_cyc_of_not_isNilpotent (Nat.card G) G rfl hnot
   omega
 
 theorem solvable_of_cyc_lt_two_pow_succ_proof (G : Type*) [Group G] [Fintype G]
-    (h : Arxiv.«2604.08040».cyc G < 2 ^ (Arxiv.«2604.08040».numPrimeFactors G + 1)) :
+    (h : CyclicSubgroups.cyc G < 2 ^ (CyclicSubgroups.numPrimeFactors G + 1)) :
     Group.IsSolvable G := by
   by_contra hnot
   have hge := two_pow_succ_le_cyc_of_not_isSolvable (Nat.card G) G rfl hnot
@@ -2760,7 +2760,7 @@ theorem solvable_of_cyc_lt_two_pow_succ_proof (G : Type*) [Group G] [Fintype G]
 
 end Arxiv2604Proof
 
-namespace Arxiv.«2604.08040»
+namespace CyclicSubgroups
 
 variable (G : Type*) [Group G] [Fintype G]
 
@@ -2772,4 +2772,4 @@ public theorem solvable_of_cyc_lt_two_pow_succ (h : cyc G < 2 ^ (numPrimeFactors
     Group.IsSolvable G :=
   Arxiv2604Proof.solvable_of_cyc_lt_two_pow_succ_proof G h
 
-end Arxiv.«2604.08040»
+end CyclicSubgroups

@@ -8,7 +8,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 
-namespace Arxiv.«2604.08040»
+namespace CyclicSubgroups
 
 variable (G : Type*) [Group G] [Fintype G]
 
@@ -30,4 +30,4 @@ theorem solvable_of_cyc_lt_two_pow_succ (h : cyc G < 2 ^ (numPrimeFactors G + 1)
     Group.IsSolvable G := by
   sorry
 
-end Arxiv.«2604.08040»
+end CyclicSubgroups

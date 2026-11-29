@@ -2,8 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Arxiv.\u00ab2604.08040\u00bb.nilpotent_of_cyc_lt",
-    "Arxiv.\u00ab2604.08040\u00bb.solvable_of_cyc_lt_two_pow_succ"
+    "CyclicSubgroups.nilpotent_of_cyc_lt",
+    "CyclicSubgroups.solvable_of_cyc_lt_two_pow_succ"
   ],
   "definition_names": [],
   "permitted_axioms": [

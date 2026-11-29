@@ -8,8 +8,8 @@ project:
     groups bounded by their number of cyclic subgroups cyc(G) and distinct prime divisors t = pi(G):
     cyc(G) < 5 * 2^(t - 2) implies G is nilpotent (Theorem 3.1), and cyc(G) < 2^(t + 1) implies G
     is solvable (the solvability consequence of Theorem 4.2). Matches
-    Arxiv.«2604.08040».nilpotent_of_cyc_lt and
-    Arxiv.«2604.08040».solvable_of_cyc_lt_two_pow_succ from
+    CyclicSubgroups.nilpotent_of_cyc_lt and
+    CyclicSubgroups.solvable_of_cyc_lt_two_pow_succ from
     google-deepmind/formal-conjectures verbatim.
   authors:
     - name: "Eonwoo Yoo"
@@ -32,7 +32,7 @@ sources:
     id: "arXiv:2604.08040"
     type: "preprint"
     location: "https://arxiv.org/abs/2604.08040"
-    relationship: "proves"
+    relationship: "formalizes"
     note: >-
       Preprint arXiv:2604.08040 (2026), Theorems 3.1 and 4.2. Proves that a finite group G with
       cyc(G) < 5 * 2^(pi(G) - 2) is nilpotent (Theorem 3.1) and that cyc(G) < 2^(pi(G) + 1) implies
@@ -52,8 +52,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Proves both Arxiv.«2604.08040».nilpotent_of_cyc_lt and
-    Arxiv.«2604.08040».solvable_of_cyc_lt_two_pow_succ unconditionally (universe-polymorphically in
+    Proves both CyclicSubgroups.nilpotent_of_cyc_lt and
+    CyclicSubgroups.solvable_of_cyc_lt_two_pow_succ unconditionally (universe-polymorphically in
     G : Type*) without sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -98,17 +98,17 @@ review:
     con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
 
 alignment:
-  namespace: "Arxiv.«2604.08040»"
+  namespace: "CyclicSubgroups"
   statements:
     - source: "Das-Dey-Sharma (2026, Theorem 3.1) / FormalConjectures Arxiv/2604.08040/Conjecture5_5.lean"
-      lean: "Arxiv.«2604.08040».nilpotent_of_cyc_lt"
+      lean: "CyclicSubgroups.nilpotent_of_cyc_lt"
       module: "Solution"
       status: "proved"
       note: >-
         Exact universe-polymorphic type signature and declaration name; proved using only
         [propext, Classical.choice, Quot.sound].
     - source: "Das-Dey-Sharma (2026, Theorem 4.2) / FormalConjectures Arxiv/2604.08040/Conjecture5_5.lean"
-      lean: "Arxiv.«2604.08040».solvable_of_cyc_lt_two_pow_succ"
+      lean: "CyclicSubgroups.solvable_of_cyc_lt_two_pow_succ"
       module: "Solution"
       status: "proved"
       note: >-

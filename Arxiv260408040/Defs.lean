@@ -8,7 +8,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 
-namespace Arxiv.«2604.08040»
+namespace CyclicSubgroups
 
 variable (G : Type*) [Group G] [Fintype G]
 
@@ -20,4 +20,4 @@ noncomputable def cyc : ℕ :=
 noncomputable def numPrimeFactors : ℕ :=
   (Fintype.card G).primeFactors.card
 
-end Arxiv.«2604.08040»
+end CyclicSubgroups
